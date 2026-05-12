@@ -1,0 +1,20 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "flutter": {
+    "platforms": {
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "study-tracker-a4dc3",
+          "configurations": {
+            "android": "1:557501988562:android:70e662bd80cb07f0b3f70b",
+            "web": "1:557501988562:web:b7184209a20e8a9bb3f70b",
+            "windows": "1:557501988562:web:aab18491fd526bb4b3f70b"
+          }
+        }
+      }
+    }
+  }
+}

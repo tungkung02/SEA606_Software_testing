@@ -1,0 +1,42 @@
+name: study_tracker
+description: A cross-platform study session tracker built with Flutter and Firebase.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Firebase
+  firebase_core: ^4.6.0
+  firebase_auth: ^6.3.0
+  cloud_firestore: ^6.2.0
+
+  # Local storage
+  shared_preferences: ^2.2.3
+
+  # Calendar
+  table_calendar: ^3.1.2
+
+  # Utilities
+  intl: ^0.20.2
+  uuid: ^4.3.3
+  cupertino_icons: ^1.0.6
+  fake_cloud_firestore: ^4.1.0+1
+  firebase_auth_mocks: ^0.15.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  mockito: ^5.4.4
+  build_runner: ^2.4.8
+  mock_exceptions: ^0.8.2
+
+flutter:
+  uses-material-design: true

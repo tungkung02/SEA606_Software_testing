@@ -1,0 +1,46 @@
+// firestore.rules
+// Deploy with: firebase deploy --only firestore:rules
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── study_sessions ─────────────────────────────────────────────────────
+    // Personal data: each user can only access their own sessions.
+    match /study_sessions/{sessionId} {
+      allow read, update, delete: if request.auth != null
+        && request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null
+        && request.auth.uid == request.resource.data.userId;
+    }
+
+    // ── shared_resources ───────────────────────────────────────────────────
+    // Shared data: all authenticated users can READ all resources.
+    // Users can only UPDATE and DELETE their own resources.
+    match /shared_resources/{resourceId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.auth.uid == request.resource.data.authorId;
+      allow update, delete: if request.auth != null
+        && request.auth.uid == resource.data.authorId;
+    }
+
+    // ── feedback ───────────────────────────────────────────────────────────
+    // Any authenticated user can submit feedback.
+    // Only the submitter can read their own entry; no updates or deletes.
+    match /feedback/{feedbackId} {
+      allow create: if request.auth != null
+        && request.auth.uid == request.resource.data.userId;
+      allow read: if request.auth != null
+        && request.auth.uid == resource.data.userId;
+    }
+
+    // ── users ──────────────────────────────────────────────────────────────
+    // Each user can read and write only their own profile document.
+    // Document ID equals the user's Firebase UID.
+    match /users/{uid} {
+      allow read, write: if request.auth != null
+        && request.auth.uid == uid;
+    }
+  }
+}
